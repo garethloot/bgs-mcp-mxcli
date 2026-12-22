@@ -11,7 +11,7 @@
       "name": "bgs-mcp-mxcli",
       "source": "./plugins/bgs-mcp-mxcli",
       "description": "BGS Mendix naming and folder conventions, the BGS001-BGS070 mxcli lint rules (synced into the app at session start), a hook that blocks model changes through mxcli (they go through the Studio Pro MCP server), a naming reviewer agent, and the BGS version of the Studio Pro system prompt",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "category": "development",
       "keywords": ["mendix", "mxcli", "studio-pro", "lint", "naming"]
     }
