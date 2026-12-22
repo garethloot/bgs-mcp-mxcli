@@ -1,6 +1,6 @@
 {
   "name": "bgs-mcp-mxcli",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "BGS Mendix naming and folder conventions, BGS001-BGS070 mxcli lint rules, a naming reviewer agent and BGS Studio Pro instructions and guidance for The Boring Generator handlers",
   "author": {
     "name": "Gareth Loot"

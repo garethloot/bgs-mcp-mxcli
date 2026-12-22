@@ -14,7 +14,6 @@ The Studio Pro MCP server (`http://localhost:7782/mcp`) works on whatever app St
 
 If the Studio Pro extension The Boring Generator is installed, the MCP server offers `boring_` handlers, found with `query_handlers` (keyword `boring`) and run with `execute_handler`. Check once per session. If none are listed, ignore this section and never mention them.
 
-- `boring_move_document` is the only way to move an existing document to another folder: the Lisp tools cannot move documents. Never delete and recreate a document to move it. Without the extension, tell the user which folder a document belongs in instead of moving it.
 - `boring_create_flows`, `boring_create_validation_expression` and `boring_update_validation` generate flows and validation; `boring_get_current_document` gives the open document and app; `boring_get_generator_settings` gives the generator's folders and names; its defaults are BGS, but a developer can change them, so check them before generating.
 - Load the `bgs-mcp-mxcli:boring-generator` skill before using any of them.
 

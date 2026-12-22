@@ -45,7 +45,9 @@ Place every new document in the BGS folder structure, never in the module root:
 
 `bgs-folder-structure` has the full rules and the procedure. Do not restructure existing folders unless the user asks; report deviations instead.
 
-The commands below cannot move an existing document to another folder. When The Boring Generator extension is installed, its `boring_move_document` handler does that (and the `boring_` handlers also generate flows and validation); load the `boring-generator` skill first. When `query_handlers` lists no `boring_` handlers, ignore them, and tell the user which folder a document belongs in instead of moving it. Never delete and recreate a document to move it.
+To move an existing document to another folder, use what this server offers for it: a discovered method on the document, a handler found with `query_handlers` (keywords `move`, `folder`), or the `pg_*` tools for pages. When none of those can move it, tell the user which folder the document belongs in instead of moving it. Never delete and recreate a document to move it.
+
+When The Boring Generator extension is installed, its `boring_` handlers generate flows and validation; load the `boring-generator` skill first. When `query_handlers` lists no `boring_` handlers, ignore them.
 
 # Naming
 
@@ -396,7 +398,7 @@ The BGS skills are not installed in the app: they ship with the bgs-mcp-mxcli Cl
 </skill>
 <skill>
 <name>boring-generator</name>
-<description>Only when The Boring Generator extension is installed (boring_ handlers in query_handlers). How to move documents between folders with boring_move_document, generate CRUD, event, data source and page action flows, set attribute validation and VAL_ commit validation, create validation expressions, and get the open document. Gives the BGS folder and name for each generator setting.</description>
+<description>Only when The Boring Generator extension is installed (boring_ handlers in query_handlers). How to generate CRUD, event, data source and page action flows, set attribute validation and VAL_ commit validation, create validation expressions, and get the open document. Gives the BGS folder and name for each generator setting.</description>
 <location>/skills/boring-generator/SKILL.md</location>
 </skill>
 <skill>

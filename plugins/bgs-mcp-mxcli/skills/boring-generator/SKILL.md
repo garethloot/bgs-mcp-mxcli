@@ -1,6 +1,6 @@
 ---
 name: boring-generator
-description: Only when The Boring Generator Studio Pro extension is installed (its boring_ handlers show up in query_handlers). How to use its handlers on the Studio Pro MCP server (boring_get_current_document, boring_get_generator_settings, boring_create_flows, boring_create_validation_expression, boring_update_validation, boring_move_document). Use whenever a document must be moved to another folder (Lisp cannot move documents), when generating CRUD, entity event, data source or page action flows for an entity, when setting attribute validation or a VAL_ commit validation, when creating a validation expression, or when you need the document open in Studio Pro.
+description: Only when The Boring Generator Studio Pro extension is installed (its boring_ handlers show up in query_handlers). How to use its handlers on the Studio Pro MCP server (boring_get_current_document, boring_get_generator_settings, boring_create_flows, boring_create_validation_expression, boring_update_validation). Use when generating CRUD, entity event, data source or page action flows for an entity, when setting attribute validation or a VAL_ commit validation, when creating a validation expression, or when you need the document open in Studio Pro.
 ---
 
 # The Boring Generator handlers
@@ -11,7 +11,7 @@ The Boring Generator is a Studio Pro extension. Its tools are not in the MCP too
 
 Not every app or Studio Pro has the extension. Check once per session with `query_handlers` `{"operation": "list", "keyword": "boring"}`:
 
-- If no `boring_` handlers come back, the extension is not installed: ignore this skill and never mention or ask for these handlers. Do everything else with the Lisp tools as usual. The only thing that is then impossible is moving an existing document to another folder: tell the user which document should go to which folder, so they can drag it there in the App Explorer.
+- If no `boring_` handlers come back, the extension is not installed: ignore this skill and never mention or ask for these handlers. Do everything with the Lisp tools as usual.
 - If the call fails because the MCP server is not reachable, that is a different problem: stop and tell the user, as the plugin's rules say.
 
 ## Calling the handlers
@@ -23,7 +23,7 @@ Like every handler, call them in two steps:
 
 Answers have the form `{"ok": true, "data": {...}}`; anything else is a failure, so report it and do not retry blindly. Each handler call is a model change (except the two reads), so the plugin's rule applies: never fall back to mxcli when a handler fails.
 
-Load `bgs-naming` and `bgs-folder-structure` before any handler that creates or moves a document. The generator names and places documents from its own settings. Its defaults are BGS, but a developer can change them (see Generator settings versus BGS).
+Load `bgs-naming` and `bgs-folder-structure` before any handler that creates a document. The generator names and places documents from its own settings. Its defaults are BGS, but a developer can change them (see Generator settings versus BGS).
 
 ## Handlers
 
@@ -34,43 +34,12 @@ Load `bgs-naming` and `bgs-folder-structure` before any handler that creates or 
 | `boring_create_flows` | yes | Generate model, event, data source and page action flows for one entity. |
 | `boring_create_validation_expression` | yes | Create or update a Validation Expression document. |
 | `boring_update_validation` | yes | Set attribute validation and the `VAL_{Entity}` commit validation of an entity, as the Validation dialog does. |
-| `boring_move_document` | yes | Move a document into another folder of its own module. |
 
 ## Check the open app first
 
 `boring_get_current_document` returns the `app` block even when no editor is open (`document` is then `null` with a `reason`). Compare `app.mprPath` with the `.mpr` in the current folder before any change. If they differ, Studio Pro has another app open: tell the user and stop.
 
-Use the `document` block when the user says "this page" or "the open microflow": its `id` is the safest input for `boring_move_document`, and `folder` is its module-relative folder (`""` is the module root). It returns no content; read that with the Lisp tools.
-
-## Moving documents: boring_move_document
-
-The Lisp tools have no command to move a document: `create` places a new document, and there is no `move` or folder change for an existing one. Never delete and recreate a document to move it, because that loses its id, so every reference to it breaks. Use `boring_move_document` for every move.
-
-```json
-{"name": "boring_move_document",
- "payload": {"qualifiedName": "Sales.ACT_Order_Submit", "folder": "Order/Flows/ACT"}}
-```
-
-- Identify the document with one of `documentId` (best when a name is ambiguous, for example from `boring_get_current_document`), `qualifiedName` (`Module.Document`), or `moduleName` plus `documentName`.
-- `folder` is relative to the module and has no module name in it: `Order/Flows/ACT`, not `Sales/Order/Flows/ACT`. `""`, `/` or `root` is the module root; BGS never puts documents there.
-- Missing folders on the path are created. Empty folders left behind are not removed; mention them to the user.
-- The document is reparented, so its id, content and all references to it stay intact.
-- It works for every module document type, including those the Lisp tools cannot read or write (scheduled events, published services, images and others): pages, snippets, layouts, microflows, nanoflows, rules, enumerations, constants, workflows, mappings, JSON structures and so on.
-- If the document is already in that folder, the result is `moved: false`. That is a success, not an error.
-
-Limits:
-
-- Only within the document's own module. To move a document to another module, tell the user it must be done by hand in Studio Pro (cut and paste in the App Explorer), and do not try another route.
-- Read-only, Marketplace, imported and protected modules are refused. BGS never changes those anyway; use a `_Custom` module.
-- The domain model, module security and module settings always stay at the module root.
-
-How to move, the BGS way:
-
-1. Move only when the user asks, or when you just created the document in the wrong folder yourself. Otherwise report deviations (see `bgs-folder-structure`).
-2. Pick the target folder with `bgs-folder-structure`. A move does not rename the document: when it goes to another entity folder, check that its name still matches that entity, and propose a rename if it does not.
-3. For several documents, call the handler once per document. Calls are independent, so batch them in one turn.
-4. After moving subflows into a `Flows` folder, apply the SUB rule: more than 10 subflows directly in one `Flows` folder go into its `SUB` folder.
-5. Confirm with `(list-folder Module "Target/Folder")`, and run the BGS lint rules once Studio Pro has saved (BGS060-BGS070 cover folders).
+Use the `document` block when the user says "this page" or "the open microflow": its `id` identifies the document, and `folder` is its module-relative folder (`""` is the module root). It returns no content; read that with the Lisp tools.
 
 ## Generating flows: boring_create_flows
 
@@ -116,10 +85,10 @@ The generator's defaults follow BGS, but each developer can change Folder and Na
 | `seed-row`, `seed-entity`, `seed-root` | `{entity}/Flows/SUB`, `{entity}/Flows`, `Flows/SUB` | `{entity}_Seed_{row}`, `{entity}_Seed`, `{module}_Seed` |
 | `seed-after-startup` | `Flows/AEV` | `ASU_{module}_Seed` |
 
-When a pattern you are about to use differs from this table, tell the user before generating and suggest putting the setting back to its default in the Settings dialog, since that fixes every later run. If they want to go ahead anyway, generate, then move each document to its BGS folder with `boring_move_document`, and report names that are still not BGS instead of renaming them on your own.
+When a pattern you are about to use differs from this table, tell the user before generating and suggest putting the setting back to its default in the Settings dialog, since that fixes every later run. If they want to go ahead anyway, generate, then report each document whose folder or name is not BGS, with the BGS folder and name it should have, instead of moving or renaming it on your own.
 
 ## After any generator call
 
 1. Read the per-generator results. Report what was created, what was skipped (already existed) and what failed.
-2. Check names and folders against `bgs-naming` and `bgs-folder-structure`, and move anything that is in the wrong folder.
+2. Check names and folders against `bgs-naming` and `bgs-folder-structure`, and report anything in the wrong folder with the folder it belongs in.
 3. Run `(check-errors)` on the generated documents, and the BGS lint rules (`bgs-mcp-mxcli:lint`) once Studio Pro has saved.

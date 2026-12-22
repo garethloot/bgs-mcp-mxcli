@@ -10,7 +10,7 @@ Claude Code plugin for working on a Mendix app with the Studio Pro MCP server an
 | SessionStart hook | Copies the BGS lint rules into `<app>/.claude/lint-rules/` (kept out of git status through `.git/info/exclude`), and adds the BGS conventions (`rules/bgs-mcp-mxcli.md`) to the session context. |
 | Skill `bgs-naming` | Every BGS naming rule. |
 | Skill `bgs-folder-structure` | The BGS folder structure; replaces Studio Pro's built-in `folder-structure` skill. |
-| Skill `boring-generator` | Only when the Studio Pro extension The Boring Generator is installed: how to use its `boring_` MCP handlers. `boring_move_document` is the only way to move a document to another folder (the Lisp tools cannot), and the skill gives the BGS folder and name for each generator setting, so Claude can spot settings a developer changed. |
+| Skill `boring-generator` | Only when the Studio Pro extension The Boring Generator is installed: how to use its `boring_` MCP handlers. The skill gives the BGS folder and name for each generator setting, so Claude can spot settings a developer changed. |
 | Skill `lint` (`/bgs-mcp-mxcli:lint`) | Runs the BGS lint rules and summarises the findings. |
 | Agent `bgs-naming-conventions` | Reviews names and folders and explains lint findings; read-only. |
 | `lint-rules/` | BGS001-BGS070 Starlark rules for `mxcli lint`. |

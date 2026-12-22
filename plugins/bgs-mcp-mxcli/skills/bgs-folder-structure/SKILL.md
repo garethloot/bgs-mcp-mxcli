@@ -72,10 +72,10 @@ Only in the module-wide `Flows`:
 
 ## Moving existing documents
 
-The Lisp tools cannot move a document: `create` only places new ones. Never delete and recreate a document to move it, because its id changes and every reference to it breaks.
+Never delete and recreate a document to move it, because its id changes and every reference to it breaks.
 
-- When The Boring Generator extension is installed (`query_handlers` with keyword `boring` lists `boring_move_document`), move with that handler: `{"qualifiedName": "Sales.ACT_Order_Submit", "folder": "Order/Flows/ACT"}`. It keeps the id and references, creates missing folders, and works for every document type in the document's own module. See the `boring-generator` skill.
-- When it is not installed, do not move anything. Tell the user which document belongs in which folder, so they can move it in the App Explorer.
+- Move with what the Studio Pro MCP server offers for that document type: a method on the document found with `describe` or in the `elements-with-methods` index of a read, a Studio Pro handler found with `query_handlers` (keywords `move`, `folder`), or the `pg_*` page tools for pages. Use only methods and handlers you have discovered, and confirm the move with `(list-folder Module "Target/Folder")`.
+- When the server offers no way to move it, or the move fails, do not move anything. Tell the user which document belongs in which folder, so they can move it in the App Explorer.
 - Moving to another module is never possible through the tools; the user does that in Studio Pro.
 
 ## Existing modules
