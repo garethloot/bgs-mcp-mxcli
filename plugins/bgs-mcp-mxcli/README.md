@@ -1,11 +1,12 @@
 # bgs-mcp-mxcli
 
-Claude Code plugin for working on a Mendix app with mxcli and the Studio Pro MCP server, following the BGS naming conventions and folder structure. Open Claude Code in the Mendix app's folder (the one with the `.mpr`); in any other folder the plugin does nothing.
+Claude Code plugin for working on a Mendix app with the Studio Pro MCP server and mxcli, following the BGS naming conventions and folder structure. Open Claude Code in the Mendix app's folder (the one with the `.mpr`); in any other folder the plugin does nothing.
 
 ## What it provides
 
 | Part | What it does |
 |---|---|
+| PreToolUse hook | Blocks mxcli commands that change the model (`exec`, `rename`, `fix`, `-c` with a write statement and others): model changes go only through the Studio Pro MCP server. mxcli stays available for reading and linting. |
 | SessionStart hook | Copies the BGS lint rules into `<app>/.claude/lint-rules/` (kept out of git status through `.git/info/exclude`), and adds the BGS conventions (`rules/bgs-mcp-mxcli.md`) to the session context. |
 | Skill `bgs-naming` | Every BGS naming rule. |
 | Skill `bgs-folder-structure` | The BGS folder structure; replaces Studio Pro's built-in `folder-structure` skill. |
@@ -21,7 +22,7 @@ claude plugin marketplace add <path or git URL of this repository>
 claude plugin install bgs-mcp-mxcli@bgs-mcp-mxcli
 ```
 
-Needs `mxcli` on the PATH and bash (Git Bash on Windows) for the hook. For Studio Pro changes, the `mendix-studio-pro` MCP server (`http://localhost:7782/mcp`) must be configured. Set `BGS_MCP_MXCLI_NO_LINT_SYNC=1` to stop the hook from copying the lint rules.
+Needs `mxcli` on the PATH and bash (Git Bash on Windows) for the hook. The `mendix-studio-pro` MCP server (`http://localhost:7782/mcp`) must be configured: it is the only way the plugin lets Claude change the model. Set `BGS_MCP_MXCLI_NO_LINT_SYNC=1` to stop the hook from copying the lint rules.
 
 Rule severities and options can be overridden per app in `<app>/.claude/lint-config.yaml`.
 

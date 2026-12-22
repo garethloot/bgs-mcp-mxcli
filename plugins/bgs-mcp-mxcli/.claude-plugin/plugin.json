@@ -1,6 +1,6 @@
 {
   "name": "bgs-mcp-mxcli",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "BGS Mendix naming and folder conventions, BGS001-BGS070 mxcli lint rules, a naming reviewer agent and BGS Studio Pro instructions,",
   "author": {
     "name": "Gareth Loot"

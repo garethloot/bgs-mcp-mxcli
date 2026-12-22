@@ -2,6 +2,12 @@
 
 The current folder is a Mendix app: the `.mpr` here is the app, so pass it as `-p <App>.mpr` to every mxcli command. The plugin's files are in `${CLAUDE_PLUGIN_ROOT}`.
 
+## Most important rule: change the model only through the Studio Pro MCP server
+
+Never use mxcli to change the Mendix model. Every model change (create, rename, move, delete or edit any document, entity, attribute, page, microflow or setting) goes through the `mendix-studio-pro` MCP tools. mxcli is for reading only: `lint`, `show`, `describe`, `search`, `refs`, `callers`, `callees`, `impact`, `check`, `diff`, and `-c` with SHOW, DESCRIBE or SEARCH statements. Do not run `mxcli exec`, `rename`, `fix`, `layout`, `init`, `add-tool`, `widget sync`, `git merge`, or `-c` with a statement that writes, and do not route mxcli writes to Studio Pro with `--mcp`. A hook blocks these commands; when it does, make the change with the MCP tools instead, never look for another way round it. If the MCP server is not available, stop and tell the user rather than falling back to mxcli.
+
+## Studio Pro
+
 The Studio Pro MCP server (`http://localhost:7782/mcp`) works on whatever app Studio Pro has open. Before changing the model through it, check that the open app is this one, for example by comparing its modules with `mxcli -p <App>.mpr ...`. If it is not, tell the user and stop.
 
 ## Conventions
