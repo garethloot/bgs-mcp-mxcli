@@ -70,10 +70,18 @@ Only in the module-wide `Flows`:
 3. Choose the folder with the rules above. For a subflow, count the subflows already directly in that `Flows` folder: if adding it makes more than 10, use `Flows/SUB`.
 4. Pass the full path to `create`, for example `(create Microflows$Microflow Sales "Order/Flows/ACT" ...)`. Missing folders are created automatically.
 
+## Moving existing documents
+
+The Lisp tools cannot move a document: `create` only places new ones. Never delete and recreate a document to move it, because its id changes and every reference to it breaks.
+
+- When The Boring Generator extension is installed (`query_handlers` with keyword `boring` lists `boring_move_document`), move with that handler: `{"qualifiedName": "Sales.ACT_Order_Submit", "folder": "Order/Flows/ACT"}`. It keeps the id and references, creates missing folders, and works for every document type in the document's own module. See the `boring-generator` skill.
+- When it is not installed, do not move anything. Tell the user which document belongs in which folder, so they can move it in the App Explorer.
+- Moving to another module is never possible through the tools; the user does that in Studio Pro.
+
 ## Existing modules
 
 - New documents always follow this structure, even when the module is flat or uses other folder names such as `Events` or `UIEvents`.
-- Do not move, rename or restructure existing folders or documents unless the user asks. Report deviations instead, with the folder each document should be in.
+- Do not move, rename or restructure existing folders or documents unless the user asks. Report deviations instead, with the folder each document should be in. When the user asks, move them as described in Moving existing documents.
 - Section 7.1 of the conventions allows a module to group on business process instead. If a module clearly does that on purpose, ask the user before mixing the two structures.
 - When the user names a folder explicitly, use it.
 
