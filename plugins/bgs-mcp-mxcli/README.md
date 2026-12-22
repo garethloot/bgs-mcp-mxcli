@@ -18,12 +18,42 @@ Claude Code plugin for working on a Mendix app with the Studio Pro MCP server an
 
 ## Setup
 
+Requirements:
+
+- `mxcli` on the PATH.
+- bash for the hooks (Git Bash on Windows).
+- Studio Pro running with its MCP server at `http://localhost:7782/mcp`. It is the only way the plugin lets Claude change the model. If Claude Code does not know the server yet, add it once:
+
+  ```bash
+  claude mcp add --transport http mendix-studio-pro http://localhost:7782/mcp
+  ```
+
+- Optional: the Studio Pro extension The Boring Generator, for the `boring-generator` skill.
+
+Install from a terminal:
+
 ```bash
-claude plugin marketplace add <path or git URL of this repository>
+claude plugin marketplace add garethloot/bgs-mcp-mxcli
 claude plugin install bgs-mcp-mxcli@bgs-mcp-mxcli
 ```
 
-Needs `mxcli` on the PATH and bash (Git Bash on Windows) for the hook. The `mendix-studio-pro` MCP server (`http://localhost:7782/mcp`) must be configured: it is the only way the plugin lets Claude change the model. Set `BGS_MCP_MXCLI_NO_LINT_SYNC=1` to stop the hook from copying the lint rules.
+Or inside Claude Code:
+
+```
+/plugin marketplace add garethloot/bgs-mcp-mxcli
+/plugin install bgs-mcp-mxcli@bgs-mcp-mxcli
+```
+
+If the repository is private, you need read access to it on GitHub, and git must be signed in to GitHub.
+
+Update to the latest version, then restart Claude Code:
+
+```bash
+claude plugin marketplace update bgs-mcp-mxcli
+claude plugin update bgs-mcp-mxcli@bgs-mcp-mxcli
+```
+
+Open Claude Code in the Mendix app's folder (the one with the `.mpr`). At session start the plugin copies the BGS lint rules into `.claude/lint-rules/`; run them with `/bgs-mcp-mxcli:lint`. Set `BGS_MCP_MXCLI_NO_LINT_SYNC=1` to stop the hook from copying the lint rules.
 
 Rule severities and options can be overridden per app in `<app>/.claude/lint-config.yaml`.
 
