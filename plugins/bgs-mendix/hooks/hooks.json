@@ -1,0 +1,17 @@
+{
+  "description": "In a folder with a Mendix app (.mpr): copies the BGS lint rules into .claude/lint-rules/ for mxcli lint, and adds the BGS conventions to the session context with the plugin's path filled in.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

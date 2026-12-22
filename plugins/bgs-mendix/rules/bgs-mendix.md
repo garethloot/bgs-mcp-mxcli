@@ -1,0 +1,23 @@
+# BGS Mendix conventions (bgs-mendix plugin)
+
+The current folder is a Mendix app: the `.mpr` here is the app, so pass it as `-p <App>.mpr` to every mxcli command. The plugin's files are in `${CLAUDE_PLUGIN_ROOT}`.
+
+The Studio Pro MCP server (`http://localhost:7782/mcp`) works on whatever app Studio Pro has open. Before changing the model through it, check that the open app is this one, for example by comparing its modules with `mxcli -p <App>.mpr ...`. If it is not, tell the user and stop.
+
+## Conventions
+
+- All Mendix naming and folder rules come from `${CLAUDE_PLUGIN_ROOT}/reference/bgs-naming-conventions.md`. Where it differs from Mendix's own best practices or from Studio Pro's built-in skills, BGS wins.
+- Before using the `mendix-studio-pro` MCP tools, read `${CLAUDE_PLUGIN_ROOT}/reference/studio-pro/system-prompt.md`, not the server's own system prompt. It holds Studio Pro's tool instructions plus the BGS overrides.
+- Load the `bgs-mendix:bgs-naming` and `bgs-mendix:bgs-folder-structure` skills before creating, renaming or moving any Mendix document. Read built-in Studio Pro skills with the MCP `read_file` tool; never load its `folder-structure` skill.
+- The `bgs-mendix:bgs-naming-conventions` agent reviews names and folders and explains lint findings.
+
+## Linting
+
+At session start the plugin copies its BGS lint rules (BGS001-BGS070) into `.claude/lint-rules/`, where `mxcli lint` picks them up. Those copies are overwritten at every session start: change a rule in the plugin, not in the app. Severities and options can be overridden in `.claude/lint-config.yaml`.
+
+```bash
+mxcli lint -p <App>.mpr --format json                       # all rules, built-in and BGS
+mxcli lint -p <App>.mpr --format json --rules BGS001,BGS002,BGS003,BGS004,BGS005,BGS006,BGS007,BGS008,BGS009,BGS010,BGS020,BGS021,BGS022,BGS023,BGS024,BGS025,BGS026,BGS027,BGS028,BGS029,BGS030,BGS031,BGS040,BGS041,BGS042,BGS043,BGS044,BGS045,BGS050,BGS051,BGS052,BGS060,BGS061,BGS062,BGS063,BGS064,BGS065,BGS066,BGS067,BGS068,BGS069,BGS070   # BGS rules only
+```
+
+Lint reads the app as last saved; unsaved changes in Studio Pro are not included.

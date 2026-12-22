@@ -1,0 +1,19 @@
+{
+  "name": "bgs-mcp-mxcli",
+  "owner": {
+    "name": "Gareth Loot"
+  },
+  "metadata": {
+    "description": "BGS Claude Code plugins for Mendix work with mxcli and the Studio Pro MCP server"
+  },
+  "plugins": [
+    {
+      "name": "bgs-mendix",
+      "source": "./plugins/bgs-mendix",
+      "description": "BGS Mendix naming and folder conventions, the BGS001-BGS070 mxcli lint rules (synced into the app at session start), a naming reviewer agent, and the BGS version of the Studio Pro system prompt",
+      "version": "1.0.0",
+      "category": "development",
+      "keywords": ["mendix", "mxcli", "studio-pro", "lint", "naming"]
+    }
+  ]
+}
