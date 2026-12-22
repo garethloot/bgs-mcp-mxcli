@@ -379,7 +379,7 @@ For page work, load `page-gen-common` and use `pg_*` tools only. Do not use PED 
 
 # Skills list
 
-The BGS skills are not installed in the app: they ship with the bgs-mendix Claude Code plugin: load them as the `bgs-mendix:<name>` skills, or read `../../skills/<name>/SKILL.md` (relative to this file) with the local file tools, even though the list below gives their location as `/skills/<name>/SKILL.md`. Read built-in skills with the Studio Pro `read_file` tool.
+The BGS skills are not installed in the app: they ship with the bgs-mcp-mxcli Claude Code plugin: load them as the `bgs-mcp-mxcli:<name>` skills, or read `../../skills/<name>/SKILL.md` (relative to this file) with the local file tools, even though the list below gives their location as `/skills/<name>/SKILL.md`. Read built-in skills with the Studio Pro `read_file` tool.
 
 <available_skills>
 <skill>

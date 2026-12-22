@@ -14,6 +14,6 @@ argument-hint: "[all]"
    ```
 
    Lint reads the app as last saved, so unsaved Studio Pro changes are not included. Say so if the user may have unsaved work.
-3. Group the findings by rule, errors first, then warnings. For each rule give the count, the convention section from the rule file's header in `${CLAUDE_PLUGIN_ROOT}/lint-rules/`, and the concrete rename or move for each finding. For a longer review, hand the job to the `bgs-mendix:bgs-naming-conventions` agent.
-4. Do not change the model unless the user asks. When they do, load the `bgs-mendix:bgs-naming` and `bgs-mendix:bgs-folder-structure` skills first, then re-run lint to confirm the count drops.
+3. Group the findings by rule, errors first, then warnings. For each rule give the count, the convention section from the rule file's header in `${CLAUDE_PLUGIN_ROOT}/lint-rules/`, and the concrete rename or move for each finding. For a longer review, hand the job to the `bgs-mcp-mxcli:bgs-naming-conventions` agent.
+4. Do not change the model unless the user asks. When they do, load the `bgs-mcp-mxcli:bgs-naming` and `bgs-mcp-mxcli:bgs-folder-structure` skills first, then re-run lint to confirm the count drops.
 5. If a finding is intentional, ask before turning the rule off or changing its severity in `.claude/lint-config.yaml`. If a BGS rule itself looks wrong, say so: it is fixed in the plugin's `lint-rules/`, because the copies in `.claude/lint-rules/` are overwritten at session start.

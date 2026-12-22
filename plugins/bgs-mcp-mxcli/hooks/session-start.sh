@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# bgs-mendix SessionStart hook. Does nothing unless the project folder holds a
+# bgs-mcp-mxcli SessionStart hook. Does nothing unless the project folder holds a
 # Mendix app (<App>.mpr). Then it:
 #   1. syncs the plugin's BGS### lint rules into <project>/.claude/lint-rules/,
 #      where mxcli lint picks them up, and keeps them out of the project's git
@@ -7,7 +7,7 @@
 #   2. prints the plugin's rules/*.md, which Claude Code adds to the session
 #      context (plugins cannot ship CLAUDE.md), with ${CLAUDE_PLUGIN_ROOT}
 #      replaced by the plugin's path.
-# Set BGS_MENDIX_NO_LINT_SYNC=1 to skip step 1.
+# Set BGS_MCP_MXCLI_NO_LINT_SYNC=1 to skip step 1.
 set -uo pipefail
 
 PLUGIN="${CLAUDE_PLUGIN_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
@@ -18,7 +18,7 @@ mprs=("$PROJECT"/*.mpr)
 [[ ${#mprs[@]} -gt 0 ]] || exit 0
 
 # --- 1. lint rules --------------------------------------------------------
-if [[ "${BGS_MENDIX_NO_LINT_SYNC:-0}" != "1" ]]; then
+if [[ "${BGS_MCP_MXCLI_NO_LINT_SYNC:-0}" != "1" ]]; then
   dest="$PROJECT/.claude/lint-rules"
   mkdir -p "$dest"
   is_ours() { head -n 1 "$1" 2>/dev/null | grep -q '^# BGS naming conventions'; }
@@ -26,7 +26,7 @@ if [[ "${BGS_MENDIX_NO_LINT_SYNC:-0}" != "1" ]]; then
   for src in "$PLUGIN"/lint-rules/*.star; do
     name="$(basename "$src")"; dst="$dest/$name"
     if [[ -e "$dst" ]] && ! is_ours "$dst"; then
-      echo "bgs-mendix: left $name alone (exists and is not a BGS rule)" >&2
+      echo "bgs-mcp-mxcli: left $name alone (exists and is not a BGS rule)" >&2
       continue
     fi
     cmp -s "$src" "$dst" 2>/dev/null || cp -f "$src" "$dst"
@@ -47,7 +47,7 @@ fi
 # --- 2. rules into context -----------------------------------------------
 root="${PLUGIN//\\//}"
 for f in "$PLUGIN"/rules/*.md; do
-  printf '\n<!-- bgs-mendix rule: %s -->\n' "$(basename "$f")"
+  printf '\n<!-- bgs-mcp-mxcli rule: %s -->\n' "$(basename "$f")"
   text="$(cat "$f")"
   printf '%s\n' "${text//'${CLAUDE_PLUGIN_ROOT}'/"$root"}"
 done

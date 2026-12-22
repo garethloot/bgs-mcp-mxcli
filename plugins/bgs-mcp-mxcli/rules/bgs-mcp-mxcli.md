@@ -1,4 +1,4 @@
-# BGS Mendix conventions (bgs-mendix plugin)
+# BGS Mendix conventions (bgs-mcp-mxcli plugin)
 
 The current folder is a Mendix app: the `.mpr` here is the app, so pass it as `-p <App>.mpr` to every mxcli command. The plugin's files are in `${CLAUDE_PLUGIN_ROOT}`.
 
@@ -8,8 +8,8 @@ The Studio Pro MCP server (`http://localhost:7782/mcp`) works on whatever app St
 
 - All Mendix naming and folder rules come from `${CLAUDE_PLUGIN_ROOT}/reference/bgs-naming-conventions.md`. Where it differs from Mendix's own best practices or from Studio Pro's built-in skills, BGS wins.
 - Before using the `mendix-studio-pro` MCP tools, read `${CLAUDE_PLUGIN_ROOT}/reference/studio-pro/system-prompt.md`, not the server's own system prompt. It holds Studio Pro's tool instructions plus the BGS overrides.
-- Load the `bgs-mendix:bgs-naming` and `bgs-mendix:bgs-folder-structure` skills before creating, renaming or moving any Mendix document. Read built-in Studio Pro skills with the MCP `read_file` tool; never load its `folder-structure` skill.
-- The `bgs-mendix:bgs-naming-conventions` agent reviews names and folders and explains lint findings.
+- Load the `bgs-mcp-mxcli:bgs-naming` and `bgs-mcp-mxcli:bgs-folder-structure` skills before creating, renaming or moving any Mendix document. Read built-in Studio Pro skills with the MCP `read_file` tool; never load its `folder-structure` skill.
+- The `bgs-mcp-mxcli:bgs-naming-conventions` agent reviews names and folders and explains lint findings.
 
 ## Linting
 

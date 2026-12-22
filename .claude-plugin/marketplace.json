@@ -8,8 +8,8 @@
   },
   "plugins": [
     {
-      "name": "bgs-mendix",
-      "source": "./plugins/bgs-mendix",
+      "name": "bgs-mcp-mxcli",
+      "source": "./plugins/bgs-mcp-mxcli",
       "description": "BGS Mendix naming and folder conventions, the BGS001-BGS070 mxcli lint rules (synced into the app at session start), a naming reviewer agent, and the BGS version of the Studio Pro system prompt",
       "version": "1.0.0",
       "category": "development",
