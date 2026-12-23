@@ -1,5 +1,5 @@
 {
-  "description": "In a folder with a Mendix app (.mpr): copies the BGS lint rules into .claude/lint-rules/ for mxcli lint, and adds the BGS conventions to the session context. Blocks mxcli commands that change the Mendix model: model changes go through the Studio Pro MCP server.",
+  "description": "In a folder with a Mendix app (.mpr): copies the BGS lint rules into .claude/lint-rules/ for mxcli lint, and adds the BGS conventions to the session context. Blocks mxcli commands that change the Mendix model: model changes go through the Studio Pro MCP server, except moving documents to another folder.",
   "hooks": {
     "SessionStart": [
       {

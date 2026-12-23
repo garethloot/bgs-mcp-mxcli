@@ -45,7 +45,7 @@ Place every new document in the BGS folder structure, never in the module root:
 
 `bgs-folder-structure` has the full rules and the procedure. Do not restructure existing folders unless the user asks; report deviations instead.
 
-To move an existing document to another folder, use what this server offers for it: a discovered method on the document, a handler found with `query_handlers` (keywords `move`, `folder`), or the `pg_*` tools for pages. When none of those can move it, tell the user which folder the document belongs in instead of moving it. Never delete and recreate a document to move it.
+This server cannot move an existing document to another folder. That is the one change made with mxcli, after the user has committed and closed the app in Studio Pro; follow "Moving existing documents" in `bgs-folder-structure`. Never delete and recreate a document to move it.
 
 When The Boring Generator extension is installed, its `boring_` handlers generate flows and validation; load the `boring-generator` skill first. When `query_handlers` lists no `boring_` handlers, ignore them.
 

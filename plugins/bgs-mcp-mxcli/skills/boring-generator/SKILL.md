@@ -21,7 +21,7 @@ Like every handler, call them in two steps:
 1. `query_handlers` with `{"operation": "getDetails", "names": ["boring_..."]}` once per session, to load the schema.
 2. `execute_handler` with `{"name": "boring_...", "payload": {...}}`. A tool with no inputs still needs `"payload": {}`.
 
-Answers have the form `{"ok": true, "data": {...}}`; anything else is a failure, so report it and do not retry blindly. Each handler call is a model change (except the two reads), so the plugin's rule applies: never fall back to mxcli when a handler fails.
+Answers have the form `{"ok": true, "data": {...}}`; anything else is a failure, so report it and do not retry blindly. Each handler call is a model change (except the two reads), so the plugin's rule applies: never fall back to mxcli when a handler fails (mxcli may only move documents to another folder, see `bgs-folder-structure`).
 
 Load `bgs-naming` and `bgs-folder-structure` before any handler that creates a document. The generator names and places documents from its own settings. Its defaults are BGS, but a developer can change them (see Generator settings versus BGS).
 

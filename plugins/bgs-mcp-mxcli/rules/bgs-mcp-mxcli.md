@@ -2,9 +2,11 @@
 
 The current folder is a Mendix app: the `.mpr` here is the app, so pass it as `-p <App>.mpr` to every mxcli command. The plugin's files are in `${CLAUDE_PLUGIN_ROOT}`.
 
-## Most important rule: change the model only through the Studio Pro MCP server
+## Most important rule: change the model through the Studio Pro MCP server
 
-Never use mxcli to change the Mendix model. Every model change (create, rename, move, delete or edit any document, entity, attribute, page, microflow or setting) goes through the `mendix-studio-pro` MCP tools. mxcli is for reading only: `lint`, `show`, `describe`, `search`, `refs`, `callers`, `callees`, `impact`, `check`, `diff`, and `-c` with SHOW, DESCRIBE or SEARCH statements. Do not run `mxcli exec`, `rename`, `fix`, `layout`, `init`, `add-tool`, `widget sync`, `git merge`, or `-c` with a statement that writes, and do not route mxcli writes to Studio Pro with `--mcp`. A hook blocks these commands; when it does, make the change with the MCP tools instead, never look for another way round it. If the MCP server is not available, stop and tell the user rather than falling back to mxcli.
+Do not use mxcli to change the Mendix model. With one exception, below, every model change (create, rename, delete or edit any document, entity, attribute, page, microflow or setting) goes through the `mendix-studio-pro` MCP tools. mxcli is for reading only: `lint`, `show`, `describe`, `search`, `refs`, `callers`, `callees`, `impact`, `check`, `diff`, and `-c` with SHOW, DESCRIBE or SEARCH statements. Do not run `mxcli exec`, `rename`, `fix`, `layout`, `init`, `add-tool`, `widget sync`, `git merge`, or `-c` with a statement that writes, and do not route mxcli writes to Studio Pro with `--mcp`. A hook blocks these commands; when it does, make the change with the MCP tools instead, never look for another way round it. If the MCP server is not available, stop and tell the user rather than falling back to mxcli.
+
+**The one exception: moving documents to another folder.** The MCP server cannot do this, so mxcli may, with `MOVE <doctype> Module.Name TO FOLDER 'Path';` statements in `-c` and nothing else. This usually comes up when fixing lint findings about folders. mxcli can only write while the app is closed in Studio Pro, so never start on your own: finish all MCP changes, show the list of moves, ask the user to save, commit and close the app in Studio Pro, and wait until they confirm. Follow "Moving existing documents" in the `bgs-mcp-mxcli:bgs-folder-structure` skill.
 
 ## Studio Pro
 

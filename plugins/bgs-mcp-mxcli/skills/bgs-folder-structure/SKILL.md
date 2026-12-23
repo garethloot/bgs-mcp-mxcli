@@ -72,11 +72,38 @@ Only in the module-wide `Flows`:
 
 ## Moving existing documents
 
-Never delete and recreate a document to move it, because its id changes and every reference to it breaks.
+The Studio Pro MCP server cannot move a document to another folder, so do not look for a method or handler that does. Never delete and recreate a document to move it: its id changes and every reference to it breaks.
 
-- Move with what the Studio Pro MCP server offers for that document type: a method on the document found with `describe` or in the `elements-with-methods` index of a read, a Studio Pro handler found with `query_handlers` (keywords `move`, `folder`), or the `pg_*` page tools for pages. Use only methods and handlers you have discovered, and confirm the move with `(list-folder Module "Target/Folder")`.
-- When the server offers no way to move it, or the move fails, do not move anything. Tell the user which document belongs in which folder, so they can move it in the App Explorer.
-- Moving to another module is never possible through the tools; the user does that in Studio Pro.
+Moving is the only model change allowed through mxcli, and only to another folder in the same module. Creating, renaming, editing and deleting always go through the MCP server. mxcli writes to the files on disk, so Studio Pro must not have the app open: it does not reload the files, and its next save would discard the moves.
+
+1. Do every other change first, such as renames through the MCP server, because the server is not available while Studio Pro is closed. Use the new names in the moves.
+2. Show the user the full list of moves: document, current folder, new folder. Look up the current folders with `mxcli -p "<App>.mpr" -c "LIST FOLDERS IN Module"`. Leave out Marketplace modules.
+3. Tell the user you cannot move documents while Studio Pro is open, and ask them to save everything, commit, close the app in Studio Pro, and tell you when that is done. Then stop and wait.
+4. When they confirm, run `git status --short`. If the `.mpr` or `mprcontents/` has uncommitted changes, ask them to commit first: the commit is the only way back.
+5. Run the moves with the Bash tool, each statement on one line and written out in full:
+
+   ```bash
+   mxcli -p "<App>.mpr" -c "
+   MOVE MICROFLOW Sales.ACT_Order_Submit TO FOLDER 'Order/Flows/ACT';
+   MOVE PAGE Sales.Order_Overview TO FOLDER 'Order/Pages';
+   MOVE ENUMERATION Sales.ENU_OrderStatus TO FOLDER 'Order/Resources';
+   "
+   ```
+
+   Use at most about 50 moves per command.
+6. Check the result with `LIST FOLDERS IN Module` and the BGS lint rules, then tell the user what moved, that they can open the app again, and that they should check it for errors and commit.
+
+About the `MOVE` statement:
+
+- The path starts at the module root, uses `/` between folders, and has no module name in it. Missing folders are created. References to the document keep working, because its qualified name does not change.
+- Document types: `MICROFLOW`, `NANOFLOW`, `PAGE`, `SNIPPET`, `LAYOUT`, `BUILDING BLOCK`, `MENU`, `ENUMERATION`, `CONSTANT`, `WORKFLOW`, `SCHEDULED EVENT`, `TASK QUEUE`, `REGULAR EXPRESSION`, `JSON STRUCTURE`, `IMPORT MAPPING`, `EXPORT MAPPING`, `JAVA ACTION`, `JAVASCRIPT ACTION`, `CONSUMED REST SERVICE`, `PUBLISHED REST SERVICE`, `CONSUMED ODATA SERVICE`, `PUBLISHED ODATA SERVICE`. `mxcli syntax move` lists the rest.
+- A document type mxcli cannot move, such as an XML schema, is moved by the user in the App Explorer.
+- A hook blocks everything else: moving to another module, `MOVE ENTITY`, `MOVE FOLDER`, `DROP FOLDER`, `mxcli exec`, and `--mcp`. Moving to another module is done by the user in Studio Pro.
+- Folders that end up empty stay behind. Name them, so the user can delete them in the App Explorer.
+- The moves run one by one. When one fails, the moves before it stay and those after it have not run: fix the statement and run the rest. To undo everything instead, ask the user before restoring the commit.
+- When mxcli reports that Studio Pro has the project open, ask the user to close it. Never delete the `.lock` file or set `MXCLI_ALLOW_STUDIO_PRO_OPEN`.
+
+If the user does not want to close Studio Pro, move nothing and give them the list, so they can move the documents in the App Explorer.
 
 ## Existing modules
 

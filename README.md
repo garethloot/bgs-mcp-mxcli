@@ -10,7 +10,7 @@ Claude Code plugin for working on a Mendix app with the Studio Pro MCP server an
 
 | Part | What it does |
 |---|---|
-| PreToolUse hook | Blocks mxcli commands that change the model (`exec`, `rename`, `fix`, `-c` with a write statement and others): model changes go only through the Studio Pro MCP server. mxcli stays available for reading and linting. |
+| PreToolUse hook | Blocks mxcli commands that change the model (`exec`, `rename`, `fix`, `-c` with a write statement and others): model changes go through the Studio Pro MCP server. mxcli stays available for reading and linting, and for one change the MCP server cannot make: moving documents to another folder in the same module, with the app closed in Studio Pro. |
 | SessionStart hook | Copies the BGS lint rules into `<app>/.claude/lint-rules/` (kept out of git status through `.git/info/exclude`), and adds the BGS conventions (`rules/bgs-mcp-mxcli.md`) to the session context. |
 | Skill `bgs-naming` | Every BGS naming rule. |
 | Skill `bgs-folder-structure` | The BGS folder structure; replaces Studio Pro's built-in `folder-structure` skill. |
@@ -26,7 +26,7 @@ Requirements:
 
 - `mxcli` on the PATH.
 - bash for the hooks (Git Bash on Windows).
-- Studio Pro running with its MCP server at `http://localhost:7782/mcp`. It is the only way the plugin lets Claude change the model. If Claude Code does not know the server yet, add it once:
+- Studio Pro running with its MCP server at `http://localhost:7782/mcp`. Claude changes the model through it; only moving documents to another folder is done with mxcli, after you commit and close the app in Studio Pro. If Claude Code does not know the server yet, add it once:
 
   ```bash
   claude mcp add --transport http mendix-studio-pro http://localhost:7782/mcp
